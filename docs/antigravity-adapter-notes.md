@@ -97,7 +97,7 @@ Every tool the runtime declares to the model, a delivered MCP tool included, car
 
 ## Verifying a change
 
-The nightly run has a scripted row for this runtime, installed with the vendor's script `https://antigravity.google/cli/install.sh`. Locally, the scripted cases of `TestIntegration_ScriptedModel` run with these coordinates:
+The nightly run has a scripted row for this runtime. It installs a pinned release archive and checks its sha512 against the value the vendor's release manifest publishes, instead of running the vendor's install script, because the nightly job carries every integration secret; moving the row to a new release means updating both values in the row. Locally, the scripted cases of `TestIntegration_ScriptedModel` run with these coordinates:
 
 ```bash
 SORTIE_CLIENTPROTOCOL_TEST=1 \
