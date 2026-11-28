@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Antigravity CLI (`agy`) runs on the `agent-client-protocol` kind with `agent.command: agy acp --dangerously-skip-permissions`, on the sign-in the CLI itself holds, and Sortie now reads the token counts it reports when each turn ends: per turn, with cache reads outside input and reasoning inside output. The counts are always a lower bound and name no model, because the request that titles a new session is in none of them. A sample workflow is in `examples/WORKFLOW.agent-client-protocol.antigravity.md`, and `docs/antigravity-adapter-notes.md` lists the settings that make turns bill an API key instead of the subscription.
 - Every GitHub release now carries the OpenAPI description of the JSON API as `openapi.json`, so a client can fetch the description of the newest release from `https://github.com/sortie-ai/sortie/releases/latest/download/openapi.json` and that of any release from `https://github.com/sortie-ai/sortie/releases/download/<tag>/openapi.json`. ([#1669](https://github.com/sortie-ai/sortie/issues/1669))
 
 ### Changed

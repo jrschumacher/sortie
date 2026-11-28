@@ -18,6 +18,7 @@ These pages are for working on Sortie itself. To install, configure, and run Sor
     - [Agent Client Protocol](agent-client-protocol-adapter-notes.md) - the generic ACP adapter: pinned schema artifact and runtime selection
     - [Kiro CLI](kiro-adapter-notes.md) - Kiro through the generic ACP adapter
     - [Gemini CLI](gemini-adapter-notes.md) - Gemini through the generic ACP adapter and its token accounting
+    - [Antigravity CLI](antigravity-adapter-notes.md) - Antigravity through the generic ACP adapter: sign-in, billing traps, and lower-bound token counts
   - **Tracker and SCM adapters**
     - [Jira](jira-adapter-notes.md) - tracker decisions and failure modes
     - [Linear](linear-adapter-notes.md) - GraphQL costs and model mismatches

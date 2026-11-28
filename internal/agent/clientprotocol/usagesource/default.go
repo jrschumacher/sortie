@@ -100,9 +100,11 @@ type standardPromptUsage struct {
 	CachedWriteTokens json.RawMessage `json:"cachedWriteTokens"`
 }
 
-// standardPromptSpend reads the process-cumulative counts of a prompt result. It
-// leaves out totalTokens and thoughtTokens: the ledger derives the total, and
-// reasoning is already inside the output count.
+// standardPromptSpend reads the counts of a prompt result whose runtime sends
+// every member, so an absent member reads unknown; the declaration says
+// whether they are per turn or cumulative over the process. It leaves out
+// totalTokens and thoughtTokens: the ledger derives the total, and reasoning is
+// already inside the output count.
 func standardPromptSpend(result json.RawMessage) *usage.SpendReading {
 	var decoded standardPromptResult
 	if err := json.Unmarshal(result, &decoded); err != nil || len(decoded.Usage) == 0 || string(decoded.Usage) == "null" {

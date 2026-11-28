@@ -49,7 +49,12 @@
 //	                                  the model document is written, for a
 //	                                  runtime that reads its endpoint from a
 //	                                  fixed location; it replaces the model
-//	                                  base address variable. A remote launch
+//	                                  base address variable, unless that
+//	                                  variable is also named, for a runtime
+//	                                  whose fixed-location settings select the
+//	                                  provider and whose variable carries the
+//	                                  address; the variable then carries the
+//	                                  endpoint beside the document. A remote launch
 //	                                  also carries HOME set to the scenario
 //	                                  home, because the runtime reads the file
 //	                                  from there on the lab host
@@ -73,7 +78,10 @@
 //	                                  spend unproven; "default" proves the
 //	                                  declaration a runtime with none of its own
 //	                                  is measured under, whose figure is a lower
-//	                                  bound
+//	                                  bound; a declaration whose live source is
+//	                                  its only token source and declares a lower
+//	                                  bound is held exact to the turn's own
+//	                                  requests, its auxiliary ones left out
 //	SORTIE_CLIENTPROTOCOL_REPORTED_MODEL_PREFIX
 //	                                  text the runtime puts before a served
 //	                                  model's name in the model name it
@@ -697,8 +705,18 @@ func spendSources(t *testing.T) *fakemodel.SpendSources {
 			AmountsOnly: true,
 		}
 	}
+	// A declaration with no records source has nothing that could count the
+	// runtime's own auxiliary requests, so its figure is held exact to the
+	// turn's requests and its lower bound stands for what it leaves out.
+	if liveSpend && !recordsSpend && declaration.Live.Spend.LowerBound {
+		return &fakemodel.SpendSources{
+			Live:                domain.UsageProvenance{Source: declaration.Live.Category, Strategy: declaration.Live.Strategy},
+			LowerBound:          true,
+			AuxiliaryUnreported: true,
+		}
+	}
 	if !liveSpend || !recordsSpend {
-		t.Fatalf("%s = %q, want a declaration whose live and records sources both declare a token shape, or whose live source declares amounts alone", variable, name)
+		t.Fatalf("%s = %q, want a declaration whose live and records sources both declare a token shape, whose live source alone declares a token shape and a lower bound, or whose live source declares amounts alone", variable, name)
 	}
 	return &fakemodel.SpendSources{
 		Live:             domain.UsageProvenance{Source: declaration.Live.Category, Strategy: declaration.Live.Strategy},
@@ -940,6 +958,9 @@ func TestIntegration_ScriptedModel(t *testing.T) {
 			switch {
 			case documentPath != "":
 				writeModelDocument(t, filepath.Join(env.Home, documentPath), modelDocument, env.URL)
+				if baseURLEnv != "" {
+					launchEnv[baseURLEnv] = env.URL
+				}
 			case modelDocument != "":
 				launchEnv[baseURLEnv] = writeModelDocument(t, filepath.Join(env.Home, "model-document.json"), modelDocument, env.URL)
 			default:

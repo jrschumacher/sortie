@@ -154,6 +154,13 @@ type SpendSources struct {
 	// figure is exact per class either way.
 	LowerBound bool
 
+	// AuxiliaryUnreported declares that the Live source counts the turn's
+	// own model requests and none of the auxiliary requests the runtime makes
+	// on its own, such as one that titles a new session. A figure is then
+	// held exact to the turn exchanges alone; LowerBound states that the
+	// figure is flagged for what it leaves out.
+	AuxiliaryUnreported bool
+
 	// RecordsAtTurnEnd declares that the records source writes a request's
 	// record only when the turn ends, not when the request completes. Records
 	// written then cannot settle a killed turn, nor one cancelled after output
@@ -1690,6 +1697,16 @@ func readStreams(paths []string) []streamFile {
 
 var turnAndAuxiliary = []ExchangeKind{ExchangeTurn, ExchangeAuxiliary}
 
+// spendKinds returns the exchange kinds whose answers a binding's figure
+// counts: the turn's and the auxiliary ones, or the turn's alone for a runtime
+// whose live source leaves its auxiliary requests out.
+func spendKinds(b Binding) []ExchangeKind {
+	if b.Spend != nil && b.Spend.AuxiliaryUnreported {
+		return []ExchangeKind{ExchangeTurn}
+	}
+	return turnAndAuxiliary
+}
+
 // served sums the usage the endpoint reported in the exchanges of the given
 // kinds, as the binding's runtime reports it: a runtime that reports no cache
 // write keeps those tokens in its input count and carries zero writes.
@@ -2053,7 +2070,7 @@ func assertExactUsage(t *testing.T, b Binding, run Run, name string, reporting f
 	arrival, _ := meta.UsageDisposition()
 	settling := usageSettlingOf(b)
 	reportViolations(t, exactUsage(run, arrival,
-		served(run.Exchanges, turnAndAuxiliary, b), servedByModel(run.Exchanges, turnAndAuxiliary, b), b.Spend, settling))
+		served(run.Exchanges, spendKinds(b), b), servedByModel(run.Exchanges, spendKinds(b), b), b.Spend, settling))
 	agenttest.AssertUsageContract(t, run.Events)
 	if !run.Result.UsageMeasured && (settling.recordsUnread || settling.liveLowerBound) {
 		return
@@ -2406,7 +2423,7 @@ func exhaustionViolations(run Run, b Binding, settling usageSettling, nonce stri
 		return v.items
 	}
 
-	want := served(run.Exchanges, turnAndAuxiliary, b)
+	want := served(run.Exchanges, spendKinds(b), b)
 	if settling.liveLowerBound && (!run.Result.UsageMeasured || run.Result.SpendUnaccounted) {
 		lowerBoundViolations(v, run.Result, want)
 		return v.items

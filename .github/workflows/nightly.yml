@@ -210,6 +210,27 @@ jobs:
             clientprotocol_profile: tools/qualify/profiles/kiro-cli.json
             clientprotocol_spend_declaration: Kiro CLI Agent
 
+          - name: Antigravity CLI - ACP
+            adapter: acp-antigravity
+            kind: agent
+            guard: SORTIE_CLIENTPROTOCOL_TEST
+            credential_env: GEMINI_API_KEY
+            run_filter: ^TestIntegration_ScriptedModel$
+            test_path: ./internal/agent/clientprotocol/...
+            timeout: 900s
+            node: false
+            install: curl -fsSL https://antigravity.google/cli/install.sh | bash
+            version_cmd: agy --version
+            source: "curl https://antigravity.google/cli/install.sh (unpinned, installs latest)"
+            clientprotocol_command: "agy acp --dangerously-skip-permissions --disable-telemetry"
+            clientprotocol_model_base_url_env: GOOGLE_GEMINI_BASE_URL
+            clientprotocol_model_document_path: .gemini/antigravity-cli/settings.json
+            clientprotocol_model_document: '{"modelProvider":"gemini"}'
+            clientprotocol_status_call: '{"name":"mcp_sortie-tools_sortie_status","arguments":{"toolSummary":"Read the Sortie status"}}'
+            clientprotocol_effort: high
+            clientprotocol_profile: tools/qualify/profiles/antigravity-cli.json
+            clientprotocol_spend_declaration: Antigravity ACP Server
+
           - name: Jira
             adapter: jira
             kind: tracker
