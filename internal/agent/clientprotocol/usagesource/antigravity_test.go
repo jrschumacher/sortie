@@ -22,7 +22,7 @@ func TestAntigravityLaunchesMatchesTheCommandLine(t *testing.T) {
 		{"release archive binary", "/opt/antigravity-cli/antigravity", "acp", true},
 		{"windows executable", `C:\Users\u\AppData\Local\agy\agy.exe`, "acp", true},
 		{"wrapper script naming it bare", "/tmp/t/capture.sh", "agy acp", true},
-		{"preceded by an inline assignment", "/usr/bin/env", "AGY_CLI_DISABLE_AUTO_UPDATE=1 agy acp", true},
+		{"preceded by an inline assignment", "/usr/bin/env", "AGY_CLI_DISABLE_AUTO_UPDATE=true agy acp", true},
 		{"a model flag's bare option value", "/usr/local/bin/opencode", "acp --model antigravity", false},
 		{"another runtime", "/usr/local/bin/gemini", "--acp", false},
 	}

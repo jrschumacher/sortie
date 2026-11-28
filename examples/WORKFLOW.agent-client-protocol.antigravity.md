@@ -43,7 +43,7 @@ agent:
 agent-client-protocol:
   effort: low
   env:
-    AGY_CLI_DISABLE_AUTO_UPDATE: "1"
+    AGY_CLI_DISABLE_AUTO_UPDATE: "true"
 
 dispatch:
   rules:
@@ -53,7 +53,7 @@ dispatch:
       agent-client-protocol:
         effort: high
         env:
-          AGY_CLI_DISABLE_AUTO_UPDATE: "1"
+          AGY_CLI_DISABLE_AUTO_UPDATE: "true"
 
 server:
   port: 8642

@@ -10,7 +10,7 @@ Read the flags off `agy --help` and `agy acp --help`; `acp` has flags of its own
 
 The runtime's settings live in `~/.gemini/antigravity-cli/settings.json`, its log in `~/.gemini/antigravity-cli/log/acp-server-*.log`, and each conversation in a SQLite file under `~/.gemini/antigravity-cli/conversations/`, named by the session id. A tool permission decision is logged there as `Tool confirmation for conversation <id> ... approved=<bool>`.
 
-The runtime updates itself unless `AGY_CLI_DISABLE_AUTO_UPDATE` is set. A fleet that pins a version sets it in the launch environment, through `agent-client-protocol.env` or Sortie's own environment.
+The runtime updates itself unless `AGY_CLI_DISABLE_AUTO_UPDATE` is `true`. Only that literal value turns the updater off: with `1`, `agy -p` still logs `Spawned background update process`, and with `true` it logs `Auto-update disabled via environment variable`. No `agy acp` run logged updater activity. A fleet that pins a version sets it in the launch environment, through `agent-client-protocol.env` or Sortie's own environment.
 
 ## Entry points
 
@@ -52,7 +52,7 @@ agent:
 agent-client-protocol:
   effort: low
   env:
-    AGY_CLI_DISABLE_AUTO_UPDATE: "1"
+    AGY_CLI_DISABLE_AUTO_UPDATE: "true"
 
 dispatch:
   rules:
@@ -62,7 +62,7 @@ dispatch:
       agent-client-protocol:
         effort: high
         env:
-          AGY_CLI_DISABLE_AUTO_UPDATE: "1"
+          AGY_CLI_DISABLE_AUTO_UPDATE: "true"
 ```
 
 `effort` sets the session's `thought_level` option, `low` or `high`. The rule restates `env` because a rule's `env` replaces the top-level map whole. The rule stays on the `agent-client-protocol` kind, so `agent.command` applies to it. `sortie validate` accepts this configuration.
@@ -110,7 +110,7 @@ SORTIE_CLIENTPROTOCOL_SPEND_DECLARATION="Antigravity ACP Server" \
 SORTIE_CLIENTPROTOCOL_STATUS_CALL='{"name":"mcp_sortie-tools_sortie_status","arguments":{"toolSummary":"Read the Sortie status"}}' \
 SORTIE_CLIENTPROTOCOL_EFFORT=high \
 SORTIE_CLIENTPROTOCOL_PROFILE=tools/qualify/profiles/antigravity-cli.json \
-AGY_CLI_DISABLE_AUTO_UPDATE=1 \
+AGY_CLI_DISABLE_AUTO_UPDATE=true \
   go test ./internal/agent/clientprotocol/ -run '^TestIntegration_ScriptedModel$'
 ```
 

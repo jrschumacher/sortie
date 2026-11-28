@@ -233,9 +233,9 @@ jobs:
               tar -xzf "$d/cli.tar.gz" -C "$d"
               install -D -m 0755 "$d/antigravity" "$HOME/.local/bin/agy"
               rm -rf "$d"
-            version_cmd: agy --version
+            version_cmd: AGY_CLI_DISABLE_AUTO_UPDATE=true agy --version
             source: "storage.googleapis.com/antigravity-public (pinned 1.5.19, sha512-verified)"
-            runtime_env: AGY_CLI_DISABLE_AUTO_UPDATE=1
+            runtime_env: AGY_CLI_DISABLE_AUTO_UPDATE=true
             clientprotocol_command: "agy acp --dangerously-skip-permissions --disable-telemetry"
             clientprotocol_model_base_url_env: GOOGLE_GEMINI_BASE_URL
             clientprotocol_model_document_path: .gemini/antigravity-cli/settings.json
