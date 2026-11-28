@@ -105,11 +105,11 @@ func TestSampleWorkflowPublishedPosture(t *testing.T) {
 	})
 }
 
-// TestAntigravitySampleWorkflowPublishedPosture confirms the published
+// TestUnattendedSampleWorkflowPublishedPosture confirms the published
 // Antigravity CLI sample launches the protocol subcommand under the switch
 // that approves tool permission requests: without it the runtime asks, the
 // kind refuses, and the turn ends without running the tool.
-func TestAntigravitySampleWorkflowPublishedPosture(t *testing.T) {
+func TestUnattendedSampleWorkflowPublishedPosture(t *testing.T) {
 	t.Parallel()
 
 	command := publishedACPSampleAgentCommand(t, "WORKFLOW.agent-client-protocol.antigravity.md")
